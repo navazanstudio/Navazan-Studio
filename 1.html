@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navazan - Jasa Pembuatan Website Futuristik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="icon" type="image/png" href="src/circle-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary-blue: #2563eb;
+            --dark-blue: #1e3a8a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Dotted Background */
+        .dot-bg {
+            background-image: radial-gradient(rgba(37, 99, 235, 0.15) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+
+        /* Perbaikan untuk teks miring agar tidak kepotong */
+        .italic-fix {
+            padding-right: 0.15em;
+            margin-right: -0.15em;
+            display: inline-block;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        /* Animated Waves */
+        .waves {
+            position: relative;
+            width: 100%;
+            height: 12vh;
+            margin-bottom: -7px;
+            min-height: 80px;
+            max-height: 120px;
+        }
+
+        .parallax > use {
+            animation: move-forever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+        }
+        .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 7s; }
+        .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 10s; }
+        .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 13s; }
+        .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 20s; }
+
+        @keyframes move-forever {
+            0% { transform: translate3d(-90px, 0, 0); }
+            100% { transform: translate3d(85px, 0, 0); }
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .step-number {
+            -webkit-text-stroke: 1px #2563eb;
+            color: transparent;
+        }
+        @keyframes float-navo {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-25px) scale(1.02); }
+        }
+
+        .animate-navo {
+            animation: float-navo 6s ease-in-out infinite;
+        }
+
+        .navo-shadow {
+            filter: drop-shadow(0 0 50px rgba(59, 130, 246, 0.4));
+        }
+        @keyframes bubble-float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+
+        .animate-bubble {
+            animation: bubble-float 4s ease-in-out infinite;
+        }
+
+        /* Efek ekor balon kata */
+        .bubble-tail::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 20px;
+            border-width: 10px 10px 0 0;
+            border-style: solid;
+            border-color: white transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="dot-bg">
+
+    <!-- Navigasi -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <!-- Slot Logo Image -->
+            <img src="src/logo.png" alt="Logo Navazan" class="w-10 h-10 object-contain rounded-lg">
+            <span class="text-2xl font-black tracking-widest text-slate-900 font-orbitron uppercase">Nava<span class="text-blue-600">zan</span></span>
+        </div>
+
+        <!-- Menu Desktop -->
+        <div class="hidden md:flex gap-10 items-center font-bold text-sm tracking-widest uppercase font-orbitron text-slate-600">
+            <a href="#beranda" class="hover:text-blue-600 transition-colors">Beranda</a>
+            <a href="#tentang" class="hover:text-blue-600 transition-colors">Tentang</a>
+            <a href="#alur" class="hover:text-blue-600 transition-colors">Alur Kerja</a>
+            <a href="#paket" class="hover:text-blue-600 transition-colors">Layanan</a>
+            <a href="#kontak" class="bg-blue-600 text-white px-8 py-3 rounded-sm hover:bg-blue-700 transition-all btn-glow shadow-lg shadow-blue-200">Kontak</a>
+        </div>
+
+        <!-- Toggle Mobile -->
+        <button class="md:hidden text-slate-900" id="mobile-menu-btn">
+            <i data-lucide="menu" class="w-8 h-8"></i>
+        </button>
+    </nav>
+
+    <!-- Overlay Menu Mobile -->
+    <div id="mobile-menu" class="fixed inset-0 bg-white z-[60] hidden flex-col items-center justify-center gap-8 text-3xl font-bold font-orbitron text-slate-800">
+        <button class="absolute top-6 right-6" id="close-menu-btn"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="#beranda" class="menu-link">BERANDA</a>
+        <a href="#tentang" class="menu-link">TENTANG</a>
+        <a href="#alur" class="menu-link">ALUR KERJA</a>
+        <a href="#paket" class="menu-link">LAYANAN</a>
+        <a href="#kontak" class="menu-link text-blue-600">KONTAK</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-44 pb-20 px-6 md:px-12 min-h-screen flex flex-col items-center justify-center hero-gradient overflow-hidden">
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-blue-100 rounded-full blur-[120px] opacity-50"></div>
+        <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-50 rounded-full blur-[120px] opacity-50"></div>
+
+        <div class="reveal max-w-5xl text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 text-xs font-bold tracking-[0.3em] text-blue-600 uppercase bg-blue-50/50 backdrop-blur-sm rounded-full border border-blue-100 font-orbitron">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                </span>
+                Navigating Your Digital Presence
+            </div>
+            
+            <h1 class="text-5xl md:text-8xl font-black text-slate-900 leading-[1.1] mb-8 font-orbitron uppercase italic tracking-tighter">
+                NAVAZAN <br> 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-blue-400 italic-fix">Website Builder</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
+                Navazan menciptakan ekosistem digital kelas dunia yang menggabungkan kecepatan kilat, estetika futuristik, dan fungsionalitas tanpa batas.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#kontak" class="bg-blue-600 text-white px-10 py-5 rounded-sm text-sm font-black font-orbitron tracking-widest hover:bg-black transition-all btn-glow shadow-2xl shadow-blue-200 flex items-center justify-center gap-3 uppercase">
+                    Mulai Proyek <i data-lucide="zap" class="w-4 h-4"></i>
+                </a>
+                <a href="#paket" class="bg-white border-2 border-slate-900 text-slate-900 px-10 py-5 rounded-sm text-sm font-black font-orbitron tracking-widest hover:bg-slate-900 hover:text-white transition-all flex items-center justify-center gap-3 uppercase">
+                    Lihat Paket
+                </a>
+            </div>
+        </div>
+
+        
+        <!-- Floating Mockup Area -->
+    <!-- Hero Image Area (Fokus ke Navo) -->
+    <div class="reveal mt-12 w-full max-w-5xl relative flex justify-center">
+        
+        <!-- Background Glow (Biar Navo makin stand out) -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-400/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <!-- Container Navo -->
+        <div class="relative z-10 animate-navo">
+            <!-- Pakai gambar Navo yang baru -->
+            <img src="src/navo.png" 
+                alt="Navo Mascot" 
+                class="w-full h-auto max-h-[700px] object-contain navo-shadow drop-shadow-2xl">
+            
+            <!-- Badge Status Navo (Opsional: Menambah kesan AI hidup) -->
+            <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-md border border-white/20 px-6 py-2 rounded-full flex items-center gap-3 shadow-2xl">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-primary-blue font-orbitron text-xs font-bold tracking-widest uppercase">Hai I'm Navo</span>
+            </div>
+        </div>
+
+    </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section id="tentang" class="py-32 px-6 md:px-12 bg-white relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal space-y-8">
+                    <div class="font-orbitron font-bold text-blue-600 tracking-[0.4em] uppercase text-sm">Genesis Kami</div>
+                    <h3 class="text-4xl md:text-6xl font-black text-slate-900 font-orbitron uppercase leading-none">Tim yang <br> Visioner.</h3>
+                    <p class="text-slate-500 text-lg leading-relaxed">
+                        Di Navazan, kami percaya bahwa setiap pixel memiliki tujuan. Kami tidak hanya membangun website; kami membangun infrastruktur masa depan untuk bisnis yang siap mendominasi pasar global.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 pt-6">
+                        <div>
+                            <div class="text-4xl font-black text-blue-600 font-orbitron">99%</div>
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mt-2">Jaminan Uptime</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-black text-blue-600 font-orbitron">24/7</div>
+                            <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mt-2">Dukungan Ahli</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal relative">
+                    <div class="absolute -right-4 -bottom-4 w-full h-full border-4 border-blue-600 rounded-2xl z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80" alt="Kerja Tim Navazan" class="relative z-10 rounded-2xl grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Layanan/Paket Section -->
+    <section id="paket" class="py-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto text-center mb-20">
+            <h2 class="reveal font-orbitron font-bold text-blue-600 tracking-[0.4em] uppercase text-sm mb-6">Layanan Kami</h2>
+            <h3 class="reveal text-4xl md:text-6xl font-black text-slate-900 font-orbitron uppercase">Pilih Paket Anda</h3>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10 max-w-7xl mx-auto">
+            <!-- Paket 1 -->
+            <div class="reveal bg-white p-10 rounded-sm border border-slate-200 hover:border-blue-600 transition-all duration-500 group">
+                <div class="w-16 h-16 bg-slate-50 text-slate-900 group-hover:bg-blue-600 group-hover:text-white rounded-lg flex items-center justify-center mb-8 transition-colors">
+                    <i data-lucide="layout" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-xl font-black mb-4 font-orbitron uppercase">Website Branding UMKM</h4>
+                <p class="text-slate-500 mb-8 text-sm leading-relaxed">Bangun bisnis profesional dengan fokus pada kredibilitas brand.</p>
+                <div class="text-3xl font-black text-slate-900 font-orbitron mb-8">Rp 1.0jt+</div>
+                <ul class="space-y-4 text-slate-600 text-xs font-bold uppercase tracking-widest mb-10">
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Multipage Website</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Website Responsif (HP, Tablet, Laptop)</li>
+                    <li class="flex items-center gap-3 line-through"><i data-lucide="x" class="w-3 h-3 text-red-600"></i> Domain .com</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Domain .com</li>
+                </ul>
+                <a href="#kontak" class="block text-center py-4 bg-slate-900 text-white font-black font-orbitron text-xs tracking-[0.2em] uppercase hover:bg-blue-600 transition-all">Pilih Paket</a>
+            </div>
+
+            <!-- Paket 2 - Unggulan -->
+            <div class="reveal bg-slate-900 p-10 rounded-sm border-t-8 border-blue-600 shadow-2xl shadow-blue-200 transform md:-translate-y-6 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 bg-blue-600 text-white font-orbitron text-[10px] font-black px-6 py-2 uppercase tracking-widest">Pilihan Elite</div>
+                <div class="w-16 h-16 bg-blue-600 text-white rounded-lg flex items-center justify-center mb-8">
+                    <i data-lucide="database" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-xl font-black mb-4 font-orbitron uppercase text-white">System Web</h4>
+                <p class="text-slate-400 mb-8 text-sm leading-relaxed">Sistem aplikasi web kompleks untuk efisiensi operasional bisnis.</p>
+                <div class="text-3xl font-black text-white font-orbitron mb-8">Rp 10.0jt+</div>
+                <ul class="space-y-4 text-slate-300 text-xs font-bold uppercase tracking-widest mb-10">
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-500"></i> Website Utama</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-500"></i> Database</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-500"></i> Dashboard Admin</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-500"></i> Sistem Pendaftaran</li>
+                </ul>
+                <a href="#kontak" class="block text-center py-4 bg-blue-600 text-white font-black font-orbitron text-xs tracking-[0.2em] uppercase hover:bg-white hover:text-blue-600 transition-all">Pilih Paket</a>
+            </div>
+
+            <!-- Paket 3 -->
+            <div class="reveal bg-white p-10 rounded-sm border border-slate-200 hover:border-blue-600 transition-all duration-500 group">
+                <div class="w-16 h-16 bg-slate-50 text-slate-900 group-hover:bg-blue-600 group-hover:text-white rounded-lg flex items-center justify-center mb-8 transition-colors">
+                    <i data-lucide="monitor-smartphone" class="w-8 h-8"></i>
+                </div>
+                <h4 class="text-xl font-black mb-4 font-orbitron uppercase">Landing Page</h4>
+                <p class="text-slate-500 mb-8 text-sm leading-relaxed">Satu halaman konversi tinggi untuk campaign atau produk spesifik.</p>
+                <div class="text-3xl font-black text-slate-900 font-orbitron mb-8">Rp 800rb+</div>
+                <ul class="space-y-4 text-slate-600 text-xs font-bold uppercase tracking-widest mb-10">
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Konversi Tinggi</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Kecepatan Kilat</li>
+                    <li class="flex items-center gap-3"><i data-lucide="arrow-right" class="w-3 h-3 text-blue-600"></i> Lead Tracking</li>
+                </ul>
+                <a href="#kontak" class="block text-center py-4 bg-slate-900 text-white font-black font-orbitron text-xs tracking-[0.2em] uppercase hover:bg-blue-600 transition-all">Pilih Paket</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Kerja Section -->
+    <section id="alur" class="py-32 px-6 md:px-12 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <!-- Container Alur Navo -->
+            <div class="flex flex-col items-center justify-center w-full mb-12 px-6">
+                
+                <!-- Wrapper dengan Max-Width agar gambar tidak "pecah" di layar lebar -->
+                <div class="reveal w-full max-w-2xl overflow-hidden rounded-3xl">
+                    
+                    <!-- Image Responsive -->
+                    <img src="src/navo-alur.png" 
+                        alt="Alur Kerja Navazan" 
+                        class="w-full h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]">
+                        
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="reveal relative p-8 bg-white border border-slate-100 rounded-sm hover:shadow-xl transition-all group">
+                    <div class="step-number font-orbitron text-6xl font-black mb-6">01</div>
+                    <h4 class="font-orbitron font-bold text-lg mb-4 uppercase tracking-tighter">Konsultasi</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Diskusi mendalam untuk memahami visi, target audiens, dan kebutuhan teknis bisnis Anda.</p>
+                    <div class="absolute bottom-0 left-0 h-1 bg-blue-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+                <!-- Step 2 -->
+                <div class="reveal relative p-8 bg-white border border-slate-100 rounded-sm hover:shadow-xl transition-all group" style="transition-delay: 100ms;">
+                    <div class="step-number font-orbitron text-6xl font-black mb-6">02</div>
+                    <h4 class="font-orbitron font-bold text-lg mb-4 uppercase tracking-tighter">Strategi & Desain</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Penyusunan sitemap, wireframe, dan desain UI/UX yang futuristik dan intuitif.</p>
+                    <div class="absolute bottom-0 left-0 h-1 bg-blue-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+                <!-- Step 3 -->
+                <div class="reveal relative p-8 bg-white border border-slate-100 rounded-sm hover:shadow-xl transition-all group" style="transition-delay: 200ms;">
+                    <div class="step-number font-orbitron text-6xl font-black mb-6">03</div>
+                    <h4 class="font-orbitron font-bold text-lg mb-4 uppercase tracking-tighter">Development</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Proses coding menggunakan teknologi terbaru untuk memastikan performa maksimal.</p>
+                    <div class="absolute bottom-0 left-0 h-1 bg-blue-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+                <!-- Step 4 -->
+                <div class="reveal relative p-8 bg-white border border-slate-100 rounded-sm hover:shadow-xl transition-all group" style="transition-delay: 300ms;">
+                    <div class="step-number font-orbitron text-6xl font-black mb-6">04</div>
+                    <h4 class="font-orbitron font-bold text-lg mb-4 uppercase tracking-tighter">Deployment</h4>
+                    <p class="text-slate-500 text-sm leading-relaxed">Quality control ketat sebelum website diluncurkan secara resmi ke publik.</p>
+                    <div class="absolute bottom-0 left-0 h-1 bg-blue-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni Section -->
+    <section class="py-32 px-6 md:px-12 bg-slate-900 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="reveal font-orbitron font-bold text-blue-500 tracking-[0.4em] uppercase text-sm mb-6">Testimonials</h2>
+                    <h3 class="reveal text-4xl md:text-6xl font-black text-white font-orbitron uppercase leading-none">Apa Kata Mereka?</h3>
+                </div>
+                <div class="reveal flex gap-4">
+                    <button class="w-12 h-12 rounded-full border border-slate-700 text-white flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 transition-all">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <button class="w-12 h-12 rounded-full border border-slate-700 text-white flex items-center justify-center hover:bg-blue-600 hover:border-blue-600 transition-all">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testi 1 -->
+                <div class="reveal bg-slate-800/50 p-10 border border-slate-800 rounded-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 italic mb-8 leading-relaxed">"Navazan benar-benar mengubah cara pelanggan melihat brand kami. Performa website yang sangat cepat meningkatkan penjualan kami hingga 40%."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-black font-orbitron text-white">AD</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm uppercase font-orbitron">Andi Darmawan</h5>
+                            <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">CEO, TechCore Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 2 -->
+                <div class="reveal bg-slate-800/50 p-10 border border-slate-800 rounded-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 italic mb-8 leading-relaxed">"Sangat puas dengan sistem kustom yang dibangun. Tim Navazan sangat komunikatif dan mengerti kebutuhan teknis yang kompleks."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-black font-orbitron text-white">SP</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm uppercase font-orbitron">Siska Putri</h5>
+                            <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">Founder, UrbanStyle</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 3 -->
+                <div class="reveal bg-slate-800/50 p-10 border border-slate-800 rounded-sm">
+                    <div class="flex gap-1 text-yellow-400 mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-slate-300 italic mb-8 leading-relaxed">"Desainnya gila! Futuristik banget dan beda dari yang lain. Kalau mau website yang out-of-the-box, Navazan tempatnya."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center font-black font-orbitron text-white">RK</div>
+                        <div>
+                            <h5 class="text-white font-bold text-sm uppercase font-orbitron">Rinaldi Kasali</h5>
+                            <p class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">Marketing Director, Nexus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Section Portofolio -->
+<section id="portofolio" class="py-32 px-6 md:px-12 bg-slate-900 relative overflow-hidden">
+    <!-- Dekorasi Latar Belakang -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-[150px]"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[150px]"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+            <div class="max-w-2xl">
+                <h2 class="reveal font-orbitron font-bold text-blue-500 tracking-[0.4em] uppercase text-sm mb-6 italic-fix">Portofolio Project</h2>
+                <h3 class="reveal text-4xl md:text-7xl font-black text-white font-orbitron uppercase leading-none italic-fix">Mahakarya <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-blue-300">Navazan</span></h3>
+            </div>
+            <div class="reveal">
+                <p class="text-slate-400 max-w-xs mb-6 font-medium border-l-2 border-blue-600 pl-6 leading-relaxed">Sinkronisasi estetika tingkat tinggi dengan fungsionalitas tanpa batas.</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Project 1 -->
+            <div class="reveal group relative bg-slate-800/40 border border-slate-700/50 p-4 rounded-sm transition-all duration-500 hover:border-blue-500/50 hover:bg-slate-800/80">
+                <div class="relative overflow-hidden aspect-[4/5] mb-6">
+                    <img src="src/lsp.png" alt="Proyek E-Commerce" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-blue-500 font-orbitron text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">Website Lembaga Sertifikasi Profesi</span>
+                            <h4 class="text-white font-orbitron font-bold text-xl uppercase italic-fix">LSP Lingkungan Hidup Nasional</h4>
+                        </div>
+                        <div class="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:border-blue-600 transition-all">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="reveal group relative bg-slate-800/40 border border-slate-700/50 p-4 rounded-sm transition-all duration-500 hover:border-blue-500/50 hover:bg-slate-800/80" style="transition-delay: 100ms;">
+                <div class="relative overflow-hidden aspect-[4/5] mb-6">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=1000&auto=format&fit=crop" alt="Web App Dashboard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-blue-500 font-orbitron text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">Custom Dashboard</span>
+                            <h4 class="text-white font-orbitron font-bold text-xl uppercase italic-fix">Quantum Data</h4>
+                        </div>
+                        <div class="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:border-blue-600 transition-all">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="reveal group relative bg-slate-800/40 border border-slate-700/50 p-4 rounded-sm transition-all duration-500 hover:border-blue-500/50 hover:bg-slate-800/80" style="transition-delay: 200ms;">
+                <div class="relative overflow-hidden aspect-[4/5] mb-6">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Corporate Website" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-slate-900/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-blue-500 font-orbitron text-[10px] font-bold uppercase tracking-[0.3em] block mb-2">Corporate Site</span>
+                            <h4 class="text-white font-orbitron font-bold text-xl uppercase italic-fix">Titan Tech</h4>
+                        </div>
+                        <div class="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center text-white group-hover:bg-blue-600 group-hover:border-blue-600 transition-all">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Lihat Semua -->
+        <div class="mt-20 text-center">
+            <a href="#" class="inline-flex items-center gap-4 group">
+                <span class="font-black font-orbitron text-xs tracking-[0.5em] uppercase text-white group-hover:text-blue-500 transition-colors italic-fix">Eksplorasi Semua</span>
+                <div class="w-12 h-[1px] bg-blue-600 group-hover:w-20 transition-all duration-500"></div>
+            </a>
+        </div>
+    </div>
+</section>
+    <!-- Footer Wave -->
+    <div class="bg-slate-900">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+        viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+            </defs>
+            <g class="parallax">
+                <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(255,255,255,0.7" />
+                <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(255,255,255,0.5)" />
+                <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(255,255,255,0.3)" />
+                <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-50/50 border-t border-slate-200 py-12 px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+        
+        <div class="flex flex-col items-center md:items-start gap-1">
+            <div class="flex items-center gap-2">
+                <img src="src/logo.png" alt="Logo Navazan" class="w-8 h-8">
+                <span class="text-xl font-black tracking-tighter text-slate-900 font-orbitron uppercase">
+                    NAVA<span class="text-blue-600">ZAN</span>
+                </span>
+            </div>
+            <span class="text-[9px] font-bold text-slate-400 tracking-[0.4em] uppercase ml-1">Digital Studio</span>
+        </div>
+
+        <div class="text-center order-3 md:order-2">
+            <p class="text-slate-400 text-[10px] font-bold font-orbitron uppercase tracking-[0.2em]">
+                &copy; 2026 Navazan Archives. <span class="text-blue-600/60 italic">Protokol Dimulai.</span>
+            </p>
+        </div>
+
+        <div class="flex items-center gap-8 order-2 md:order-3">
+            <a href="#" class="text-slate-400 hover:text-blue-600 text-xl transition-all duration-300 hover:-translate-y-1">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="#" class="text-slate-400 hover:text-blue-600 text-xl transition-all duration-300 hover:-translate-y-1">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+        
+    </div>
+</footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('glass-nav');
+                navbar.classList.remove('py-6');
+                navbar.classList.add('py-4');
+            } else {
+                navbar.classList.remove('glass-nav');
+                navbar.classList.add('py-6');
+                navbar.classList.remove('py-4');
+            }
+        });
+
+        // Intersection Observer for Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+            mobileMenu.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+
+        const hideMenu = () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        };
+
+        closeBtn.addEventListener('click', hideMenu);
+        document.querySelectorAll('.menu-link').forEach(link => link.addEventListener('click', hideMenu));
+    </script>
+</body>
+</html>

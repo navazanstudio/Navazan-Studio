@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navazan Studio - Katalog Harga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="src/circle-logo.png">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb', // Primary Blue
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        darkbg: {
+                            DEFAULT: '#0b0f19', // Deep dark blue/black
+                            card: '#151b2b',    // Slightly lighter for cards
+                            lighter: '#1e2638'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Ambient glow for the background */
+        .ambient-glow {
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.15) 0%, rgba(11, 15, 25, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Tab transition */
+        .pricing-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        
+        .pricing-content.active {
+            display: grid;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-white overflow-x-hidden transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 flex items-center justify-center text-white font-bold text-lg ">
+                            <img src="src/logo.png" alt="Navazan Logo">
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Navazan <span class="text-blue-700 dark:text-blue-500">Studio</span></span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1 bg-white/50 dark:bg-darkbg-card/50 rounded-full px-2 py-1 border border-gray-200/50 dark:border-white/5">
+                    <a href="index.html" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Beranda</a>
+                    <a href="index.html#about" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Tentang</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-sm font-medium text-gray-900 dark:text-white bg-gray-100 dark:bg-white/10 transition-colors">Harga</a>
+                    <a href="portofolio.html" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Portofolio</a>
+                </div>
+
+                <!-- Right Actions: Theme Toggle & CTA -->
+                <div class="flex items-center space-x-2 md:space-x-4">
+                    <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition-colors focus:outline-none">
+                        <i id="theme-icon" class="fas fa-moon"></i>
+                    </button>
+                    
+                    <a href="https://wa.me/628535736952" target="_blank" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-brand-600 rounded-full hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/20">
+                        Konsultasi
+                    </a>
+
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 dark:text-gray-300 p-2 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-darkbg border-t border-gray-200 dark:border-white/10 px-4 pt-2 pb-6 space-y-1 shadow-lg absolute w-full left-0 transition-all duration-300">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Beranda</a>
+                <a href="index.html#about" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Tentang</a>
+                <a href="#" class="block px-3 py-3 rounded-md text-base font-medium text-gray-900 dark:text-white bg-gray-100 dark:bg-white/10">Harga</a>
+                <a href="portofolio.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Portofolio</a>
+                <a href="https://wa.me/628535736952" target="_blank" class="block w-full text-center mt-4 px-5 py-3 text-base font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/20">Konsultasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative pt-32 pb-24 lg:pt-40 lg:pb-32 min-h-screen">
+        <!-- Ambient Background Glow -->
+        <div class="ambient-glow"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="w-8 h-[1px] bg-brand-500"></div>
+                    <span class="text-brand-500 text-sm font-bold tracking-widest uppercase">Katalog Harga</span>
+                    <div class="w-8 h-[1px] bg-brand-500"></div>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">
+                    Harga <span class="text-brand-500">Transparan</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">
+                    Pilih solusi terbaik sesuai kebutuhan Anda. Kami menerapkan sistem harga transparan berdasarkan nilai dan kompleksitas proyek Anda.
+                </p>
+            </div>
+
+            <!-- Category Switcher (Tabs) -->
+            <div class="flex justify-center mb-16 overflow-x-auto pb-4 scrollbar-hide">
+                <div class="inline-flex items-center p-1.5 bg-gray-200 dark:bg-darkbg-card rounded-full border border-gray-300 dark:border-white/5 whitespace-nowrap gap-1">
+                    
+                    <!-- TAB 1: MAHASISWA (PROMO KHUSUS - BEDA SENDIRI) -->
+                    <button data-tab="mahasiswa" data-promo="true" class="tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/30 scale-105 transform">
+                        <i class="fas fa-fire mr-1"></i> Promo Mahasiswa
+                    </button>
+
+                    <button data-tab="portofolio" data-promo="false" class="tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        Portofolio
+                    </button>
+                    <button data-tab="organisasi" data-promo="false" class="tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        Organisasi
+                    </button>
+                    <button data-tab="pendidikan" data-promo="false" class="tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        Pendidikan
+                    </button>
+                    <button data-tab="toko" data-promo="false" class="tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">
+                        Toko Online
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= CONTENT 0: MAHASISWA (ACTIVE BY DEFAULT) ================= -->
+            <div id="mahasiswa" class="pricing-content active grid-cols-1 gap-12 max-w-5xl mx-auto w-full">
+                
+                <!-- Alert Syarat & Ketentuan Promo -->
+                <div class="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/10 dark:to-cyan-900/10 border border-blue-200 dark:border-cyan-500/30 rounded-2xl p-6 flex flex-col md:flex-row gap-6 items-center shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 text-blue-500/10 dark:text-cyan-500/5 text-9xl">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="w-16 h-16 shrink-0 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg shadow-blue-500/30 z-10">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="z-10">
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Syarat Wajib Promo Mahasiswa:</h4>
+                        <ul class="text-sm text-gray-700 dark:text-gray-300 list-disc list-inside space-y-1">
+                            <li>Foto *selfie* memegang Kartu Tanda Mahasiswa (KTM) atau Bukti Kelulusan tahun ini.</li>
+                            <li>Screenshot profil aktif dari portal akademik / Siakad kampus.</li>
+                            <li><span class="font-bold text-blue-600 dark:text-cyan-400">Khusus Skripsi:</span> Melampirkan judul skripsi dan alasan urgensi pembuatan media.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Grup 1: Fresh Graduate (Portofolio) -->
+                <div>
+                    <!-- Dibuat rata tengah dan garis border bawah dihilangkan -->
+                    <div class="text-center mb-8 pb-4">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
+                            <i class="fas fa-user-graduate text-blue-500"></i> Untuk Fresh Graduate
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-2">Bikin HRD terkesan dengan CV Digital modern. Potongan harga habis-habisan khusus pejuang loker!</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Porto Promo 1 -->
+                        <div class="bg-white dark:bg-[#111623] border border-blue-200 dark:border-blue-500/30 rounded-2xl p-8 flex flex-col relative">
+                            <div class="absolute top-0 right-0 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold px-3 py-2 rounded-bl-xl rounded-tr-xl">
+                                DISKON 64%
+                            </div>
+                            <div class="mb-6 mt-2">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Porto Pemula</span>
+                                <div class="mt-4 flex flex-col">
+                                    <strike class="text-gray-400 text-lg font-medium">Rp 700.000</strike>
+                                    <div class="flex items-baseline text-4xl font-extrabold text-blue-600 dark:text-blue-400 mt-1">
+                                        Rp 250<span class="text-2xl font-bold">Rb</span>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Satu halaman *landing page* profil personal untuk melamar kerja.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Desain 1 Halaman (Landing Page)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Standar Portofolio</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Responsif di Semua Device</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Siap Posting di Bio Sosmed</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> 2x Revisi</li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-green-500 dark:text-green-400 font-bold text-lg">GRATIS <span class="text-sm font-normal text-gray-500">Selamanya</span></p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-blue-300 dark:border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors">Klaim Promo</a>
+                        </div>
+
+                        <!-- Porto Promo 2 -->
+                        <div class="relative bg-gradient-to-b from-blue-50 to-white dark:from-[#0d1526] dark:to-[#111623] border-2 border-cyan-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_30px_-10px_rgba(6,182,212,0.3)]">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                                <span class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1 shadow-lg shadow-blue-500/40">
+                                    <i class="fas fa-fire"></i> Best Deal Promo
+                                </span>
+                            </div>
+                            <div class="mb-6 mt-2">
+                                <span class="text-sm font-bold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase">Porto Pro</span>
+                                <div class="mt-4 flex flex-col">
+                                    <strike class="text-gray-400 text-lg font-medium">Rp 1.500.000</strike>
+                                    <div class="flex items-baseline text-4xl font-extrabold text-blue-600 dark:text-cyan-400 mt-1">
+                                        Rp 500<span class="text-2xl font-bold">Rb</span>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-sm text-gray-600 dark:text-gray-300">Portofolio premium multi-halaman dengan animasi interaktif.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Multi-Page (Hingga 5 Halaman)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Desain Kustom (3D & Animasi)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Responsif di Semua Device</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Bantuan Penulisan Teks (Copywriting)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Standar Profesional</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Siap Posting di Bio Sosmed</li>
+                                <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-laptop text-blue-500"></i> Revisi Sampai Puas </li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-green-500 dark:text-green-400 font-bold text-lg">GRATIS <span class="text-sm font-normal text-gray-500">Selamanya</span></p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:shadow-lg hover:scale-[1.02] transition-all shadow-cyan-500/30">Klaim Promo <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grup 2: Mahasiswa Skripsi -->
+                <div>
+                    <!-- Dibuat rata tengah dan garis border bawah dihilangkan -->
+                    <div class="text-center mb-8 pb-4 mt-8 md:mt-0">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
+                            <i class="fas fa-book-open text-cyan-500"></i> Untuk Mahasiswa Skripsi
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-2">Bantu percepat kelulusan Anda! Pembuatan media ajar skripsi spesifik pendidikan dengan *budget* mahasiswa.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Skripsi Murce -->
+                        <div class="bg-white dark:bg-[#111623] border border-blue-200 dark:border-blue-500/30 rounded-2xl p-8 flex flex-col relative overflow-hidden">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Paket Murce</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    <span class="text-xl font-normal text-gray-500 mr-2">Mulai</span>100<span class="text-2xl font-bold">Rb</span>
+                                </div>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Murah & Cepat. Media belajar interaktif dasar tanpa pusing urus *server*.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Desain Visual Ramah Pelajar</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Responsif di Semua Device</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-blue-500"></i> Website Interaktif</li>
+                                <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Tanpa Database (Nilai Manual)</li>
+                            </ul>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-blue-300 dark:border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors">Pilih Paket Murce</a>
+                        </div>
+
+                        <!-- Skripsi Lengkap -->
+                        <div class="bg-white dark:bg-[#111623] border border-cyan-200 dark:border-cyan-500/30 rounded-2xl p-8 flex flex-col relative overflow-hidden">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-cyan-600 dark:text-cyan-400 uppercase">Lengkap & Terjangkau</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-cyan-600 dark:text-cyan-400">
+                                    <span class="text-xl font-normal text-gray-500 dark:text-gray-400 mr-2">Mulai</span>300<span class="text-2xl font-bold">Rb</span>
+                                </div>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Solusi penelitian skripsi valid dengan fitur rekap nilai (database) untuk analisis data Anda.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-cyan-500"></i> Semua Fitur Paket Murce</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-cyan-500"></i> Bisa Ditambah Elemen Gamifikasi</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-cyan-500"></i> Rekap Nilai Siswa Otomatis</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-cyan-500"></i> Export Data Mudah untuk Skripsi</li>
+                                <li class="flex items-center gap-3 font-bold text-gray-900 dark:text-white"><i class="fas fa-database text-cyan-500"></i> Dashboard Guru</li>
+                            </ul>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-400 hover:bg-cyan-200 dark:hover:bg-cyan-500/30 transition-colors">Pilih Paket Lengkap</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ================= CONTENT 1: PORTOFOLIO ================= -->
+            <div id="portofolio" class="pricing-content grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Pemula</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 700<span class="text-2xl font-bold">Rb</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Solusi cepat dan hemat untuk *landing page* profil personal atau CV digital.</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Desain 1 Halaman (Landing Page)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Standar Portofolio</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Integrasi Tombol WhatsApp</li>
+                        <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Belum Termasuk Nama Domain </li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 300.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Pilih Pemula</a>
+                </div>
+
+                <!-- Pro Card -->
+                <div class="relative bg-white dark:bg-[#111623] border border-brand-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_40px_-10px_rgba(37,99,235,0.3)] md:-mt-4 md:mb-4 z-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-brand-500/40">
+                            <i class="fas fa-star"></i> Paling Diminati
+                        </span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase">Profesional</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 1,5<span class="text-2xl font-bold">Jt</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Nilai terbaik. Desain premium dengan layanan dan fitur prioritas.</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Desain Kustom</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Multi-Page (Hingga 5 Halaman)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Integrasi Tombol WhatsApp</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Pengaturan SEO Dasar</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Bantuan Penulisan Teks (Copywriting)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Standar Profesional</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Animasi 3D</li>
+                        <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-gift text-brand-500"></i> GRATIS Domain (.com/.id) 1 Tahun</li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 750.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/30 transition-all">Pilih Profesional <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Custom Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Eksklusif</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Kustom
+                        </div>
+                        <p class="mt-2 text-sm text-brand-600 dark:text-brand-400">Hubungi untuk konsultasi</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Untuk portofolio agensi / studio kreatif dengan interaksi animasi tingkat tinggi.</p>
+                    </div>
+                    
+                    <div class="flex-1 border-b border-gray-200 dark:border-white/10 mb-8 pb-8"></div>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-gray-900 dark:text-white font-bold">Kesepakatan Kustom SLA</p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Hubungi Tim</a>
+                </div>
+            </div>
+
+            <!-- ================= CONTENT 2: ORGANISASI ================= -->
+            <div id="organisasi" class="pricing-content grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Profil Komunitas</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 1,5<span class="text-2xl font-bold">Jt</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Website profil sederhana untuk komunitas, himpunan, atau organisasi non-formal.</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Desain 3 Halaman Profil</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Integrasi Tombol WhatsApp</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Formulir Kontak Dasar (Via Email)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Galeri Foto Kegiatan</li>
+                        <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Belum Termasuk Nama Domain </li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 800.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Pilih Profil Dasar</a>
+                </div>
+
+                <!-- Pro Card -->
+                <div class="relative bg-white dark:bg-[#111623] border border-brand-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_40px_-10px_rgba(37,99,235,0.3)] md:-mt-4 md:mb-4 z-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-brand-500/40">
+                            <i class="fas fa-star"></i> Pilihan Tepat
+                        </span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase">Organisasi Aktif</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 2,5<span class="text-2xl font-bold">Jt</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Website dinamis dengan fitur lengkap untuk publikasi kegiatan dan rekrutmen.</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Desain Multi-Page & Kustom</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Animasi 3D & Efek Interaktif</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Sistem Kelola Berita / Artikel (CMS)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Galeri Foto & Video Kegiatan</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Formulir Pendaftaran Anggota</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Integrasi Tombol WA & Email Bawaan</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Pengaturan SEO Dasar (Google)</li>
+                        <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-gift text-brand-500"></i> GRATIS Domain (.com/.org) 1 Tahun</li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Navazan Safeguard (Perpanjangan)</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 1.500.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/30 transition-all">Pilih Organisasi Aktif <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Custom Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Sistem Lembaga</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Kustom
+                        </div>
+                        <p class="mt-2 text-sm text-brand-600 dark:text-brand-400">Hubungi untuk konsultasi</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Untuk portal manajemen data kompleks </p>
+                    </div>
+                    
+                    <div class="flex-1 border-b border-gray-200 dark:border-white/10 mb-8 pb-8"></div>
+
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-gray-900 dark:text-white font-bold">Kesepakatan Kustom SLA</p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Hubungi Tim</a>
+                </div>
+            </div>
+
+            <!-- ================= CONTENT 3: PENDIDIKAN ================= -->
+            <div id="pendidikan" class="pricing-content grid-cols-1 gap-16 max-w-6xl mx-auto w-full">
+                
+                <!-- GRUP 1: MEDIA PEMBELAJARAN (B2C / GURU) -->
+                <div>
+                    <!-- Dibuat rata tengah dan garis border bawah dihilangkan -->
+                    <div class="text-center mb-8 pb-4">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
+                            <i class="fas fa-chalkboard-teacher text-brand-500"></i> Untuk Guru & Pengajar
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-2">Solusi media ajar interaktif tanpa biaya langganan server (B2C).</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Basic Card -->
+                        <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Modul Dasar</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Rp 200<span class="text-2xl font-bold">Rb</span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Sekali Bayar (Tanpa Langganan)</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Media ajar interaktif. Sangat cocok untuk tugas spesifik atau project kelas harian.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Desain Visual Ramah Pelajar</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Materi Teks & Video (Semat)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Kuis & Latihan Soal Interaktif</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Responsif di Layar HP Siswa</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Domain Gratis (.vercel.app)</li>
+                                <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Tanpa Database (Nilai Manual)</li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-green-500 dark:text-green-400 font-bold text-lg">GRATIS <span class="text-sm font-normal text-gray-500">Selamanya</span></p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Pilih Modul Dasar</a>
+                        </div>
+
+                        <!-- Pro Card -->
+                        <div class="relative bg-white dark:bg-[#111623] border border-brand-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_40px_-10px_rgba(37,99,235,0.3)] z-10">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                                <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-brand-500/40">
+                                    <i class="fas fa-star"></i> Pilihan Cerdas
+                                </span>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase">Modul Interaktif Pro</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Rp 500<span class="text-2xl font-bold">Rb</span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Sekali Bayar (Tanpa Langganan)</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Bebas koreksi manual! Nilai kuis siswa langsung masuk ke buku absen digital Anda.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Semua Fitur Modul Dasar</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Elemen Game Belajar (Gamifikasi)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Form Input Nama & Kelas Siswa</li>
+                                <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-gift text-brand-500"></i> Dashboard Guru (Integrasi Sheet)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Rekap Nilai Siswa Otomatis Terpusat</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Domain Profesional (.vercel.app)</li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-green-500 dark:text-green-400 font-bold text-lg">GRATIS <span class="text-sm font-normal text-gray-500">Selamanya</span></p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/30 transition-all">Pilih Modul Pro <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+
+                        <!-- Custom Card -->
+                        <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Simulasi Lanjutan</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Kustom
+                                </div>
+                                <p class="mt-2 text-sm text-brand-600 dark:text-brand-400">Sesuai Tingkat Kerumitan</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Pembuatan web media visualisasi 3D (seperti bangun ruang) atau simulasi fisika kompleks.</p>
+                            </div>
+                            <div class="flex-1 border-b border-gray-200 dark:border-white/10 mb-8 pb-8"></div>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-green-500 dark:text-green-400 font-bold text-lg">GRATIS <span class="text-sm font-normal text-gray-500">Selamanya</span></p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Hubungi Tim</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRUP 2: LMS (B2B / SEKOLAH & BIMBEL) -->
+                <div>
+                    <!-- Dibuat rata tengah dan garis border bawah dihilangkan -->
+                    <div class="text-center mb-8 pb-4 mt-8 md:mt-0">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center justify-center gap-2">
+                            <i class="fas fa-school text-brand-500"></i> Untuk Sekolah & Bimbel
+                        </h3>
+                        <p class="text-sm text-gray-500 mt-2">Sistem manajemen pembelajaran (LMS) berbasis cloud dengan keamanan data terpadu (B2B).</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Basic Card -->
+                        <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">LMS Dasar</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Rp 2,5<span class="text-2xl font-bold">Jt</span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Ruang kelas online terpadu. Cocok untuk bimbingan belajar skala kecil atau kursus privat.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Sistem Login (Guru & Siswa)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Distribusi Materi (PDF/Video)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Penugasan Terstruktur Online</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> UI/UX Edukasi Modern & Rapih</li>
+                                <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Belum Termasuk Domain Resmi Sekolah</li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 1.000.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                                <p class="text-xs text-gray-500 mt-1">Sewa Server Database Siswa & Maintenance.</p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Pilih LMS Dasar</a>
+                        </div>
+
+                        <!-- Pro Card -->
+                        <div class="relative bg-white dark:bg-[#111623] border border-brand-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_40px_-10px_rgba(37,99,235,0.3)] z-10">
+                            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                                <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-brand-500/40">
+                                    <i class="fas fa-star"></i> Pilihan Instansi
+                                </span>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase">LMS Pro (E-Learning)</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Rp 4,5<span class="text-2xl font-bold">Jt</span>
+                                </div>
+                                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Sistem manajemen belajar dengan fitur Computer Based Test (CBT) dan pelacakan progres.</p>
+                            </div>
+                            <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Sistem Kelas & Login Kompleks</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Ujian CBT Otomatis (PG & Essay)</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Dashboard Pelacakan Progres Siswa</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Rekap Nilai Otomatis & Export Data</li>
+                                <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Keamanan Akses Database Tertutup</li>
+                                <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-gift text-brand-500"></i> GRATIS Domain (.sch.id/.com) 1 Tahun</li>
+                            </ul>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Navazan Safeguard (Perpanjangan)</p>
+                                <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 1.500.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                                <p class="text-xs text-gray-500 mt-1">Server Prioritas CBT, Kuota Database Siswa Besar, & Priority Support.</p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/30 transition-all">Pilih LMS Pro <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+
+                        <!-- Custom Card -->
+                        <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                            <div class="mb-6">
+                                <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Sistem Akademik Terpadu</span>
+                                <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                                    Kustom
+                                </div>
+                                <p class="mt-2 text-sm text-brand-600 dark:text-brand-400">Skala Kampus / Yayasan</p>
+                                <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Untuk sistem akademik menyeluruh termasuk PPDB Online, pembayaran SPP terintegrasi, dan presensi guru/siswa.</p>
+                            </div>
+                            <div class="flex-1 border-b border-gray-200 dark:border-white/10 mb-8 pb-8"></div>
+                            <div class="mb-6">
+                                <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                                <p class="text-gray-900 dark:text-white font-bold">Kesepakatan Kustom SLA</p>
+                            </div>
+                            <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Hubungi Tim</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= CONTENT 4: TOKO ONLINE ================= -->
+            <div id="toko" class="pricing-content grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Toko Standar</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 1,5<span class="text-2xl font-bold">Jt</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Etalase digital dengan panel admin mandiri. Checkout diarahkan langsung ke WhatsApp Anda.</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Desain Katalog Produk Interaktif</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Panel Admin (CMS) Kelola Produk Dasar</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Fitur Keranjang Belanja dan Checkout</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Integrasi ke Whatsapp</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-green-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3 opacity-60"><i class="fas fa-times text-red-400"></i> Belum Termasuk Nama Domain </li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 800.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                        
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Pilih Katalog WA</a>
+                </div>
+
+                <!-- Pro Card -->
+                <div class="relative bg-white dark:bg-[#111623] border border-brand-500 rounded-2xl p-8 flex flex-col shadow-[0_10px_40px_-10px_rgba(37,99,235,0.3)] md:-mt-4 md:mb-4 z-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg shadow-brand-500/40">
+                            <i class="fas fa-star"></i> E-Commerce Penuh
+                        </span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase">Toko Pro</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Rp 3,5<span class="text-2xl font-bold">Jt</span>
+                        </div>
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">Biaya Pembuatan Awal</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Mesin bisnis 24 jam dengan Dashboard Analitik, dan Payment Gateway</p>
+                    </div>
+                    <ul class="flex-1 space-y-4 text-sm text-gray-600 dark:text-gray-300 mb-8 border-b border-gray-200 dark:border-white/10 pb-8">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Desain UI/UX Toko Premium</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Fitur Keranjang dan Checkout</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Integrasi ke WhatsApp</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Panel CMS Lanjutan (Variasi & Stok Otomatis)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Dashboard Analitik & Tracking Penjualan</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Fitur Manajemen Promo & Kupon Diskon</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Payment Gateway (BCA, QRIS, dll)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Notifikasi Pesanan ke Email</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-brand-500"></i> Responsif di Semua Device</li>
+                        <li class="flex items-center gap-3 font-semibold text-gray-900 dark:text-white"><i class="fas fa-gift text-brand-500"></i> GRATIS Domain (.com/.id) 1 Tahun</li>
+                    </ul>
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Navazan Safeguard (Perpanjangan)</p>
+                        <p class="text-brand-600 dark:text-brand-400 font-bold text-lg">Rp 1.500.000 <span class="text-sm font-normal text-gray-500">/ tahun</span></p>
+                        
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700 shadow-lg shadow-brand-600/30 transition-all">Pilih Toko Otomatis <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Custom Card -->
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-8 flex flex-col hover:border-gray-300 dark:hover:border-white/20 transition-colors">
+                    <div class="mb-6">
+                        <span class="text-sm font-bold tracking-widest text-gray-500 dark:text-gray-400 uppercase">Marketplace / POS</span>
+                        <div class="mt-4 flex items-baseline text-4xl font-extrabold text-gray-900 dark:text-white">
+                            Kustom
+                        </div>
+                        <p class="mt-2 text-sm text-brand-600 dark:text-brand-400">Hubungi untuk konsultasi</p>
+                        <p class="mt-6 text-sm text-gray-600 dark:text-gray-300">Untuk sistem e-commerce kompleks, multi-vendor (Banyak Penjual), atau integrasi gudang fisik/ERP.</p>
+                    </div>
+                    
+                    <!-- Empty flex-1 to push the bottom elements down naturally -->
+                    <div class="flex-1 border-b border-gray-200 dark:border-white/10 mb-8 pb-8"></div>
+
+                    <div class="mb-6">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Biaya Perpanjangan</p>
+                        <p class="text-gray-900 dark:text-white font-bold">Sesuai Kesepakatan</p>
+                    </div>
+                    <a href="https://wa.me/628535736952" class="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold border border-gray-300 dark:border-white/20 text-gray-700 dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">Hubungi Tim</a>
+                </div>
+            </div>
+
+
+            <!-- ORDER PROCESS SECTION -->
+            <div class="mt-32 pt-16 border-t border-gray-200 dark:border-white/5 relative">
+                
+                <!-- Ambient Glow Background for Order Process -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] md:w-[800px] h-[400px] bg-brand-500/10 dark:bg-brand-600/15 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-16 relative z-10">
+                    <div class="inline-flex items-center gap-2 mb-4">
+                        <div class="w-8 h-[1px] bg-brand-500"></div>
+                        <span class="text-brand-500 text-sm font-bold tracking-widest uppercase">Proses Pemesanan</span>
+                        <div class="w-8 h-[1px] bg-brand-500"></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">
+                        Cara Kerja Kami
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 text-lg">
+                        Langkah operasional yang sederhana, transparan, dan mengikat untuk memastikan proyek Anda berjalan sesuai target waktu.
+                    </p>
+                </div>
+
+                <!-- Process Steps -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+                    
+                    <!-- Horizontal Dashed Line (Desktop Only) -->
+                    <div class="hidden md:block absolute top-[3rem] left-[15%] right-[15%] border-t-2 border-dashed border-gray-300 dark:border-white/20 z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group">
+                        <div class="w-24 h-24 bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-[0_0_20px_rgba(37,99,235,0.2)] group-hover:border-brand-500 transition-all duration-300 mb-6 relative">
+                            <i class="fas fa-comments text-3xl text-gray-400 group-hover:text-brand-500 transition-colors"></i>
+                            <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand-500 text-white font-bold flex items-center justify-center text-sm shadow-lg border-4 border-gray-50 dark:border-[#0b0f19]">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">Diskusi Kebutuhan</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 px-2">Ceritakan masalah bisnis Anda, dan kami akan merumuskan solusi teknis berserta Surat Penawaran resmi.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group">
+                        <div class="w-24 h-24 bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-[0_0_20px_rgba(37,99,235,0.2)] group-hover:border-brand-500 transition-all duration-300 mb-6 relative">
+                            <i class="fas fa-file-contract text-3xl text-gray-400 group-hover:text-brand-500 transition-colors"></i>
+                            <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand-500 text-white font-bold flex items-center justify-center text-sm shadow-lg border-4 border-gray-50 dark:border-[#0b0f19]">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">Legal & DP</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 px-2">Penandatanganan Memorandum of Understanding (MoU) dan pembayaran uang muka (DP) keamanan.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group">
+                        <div class="w-24 h-24 bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-[0_0_20px_rgba(37,99,235,0.2)] group-hover:border-brand-500 transition-all duration-300 mb-6 relative">
+                            <i class="fas fa-laptop-code text-3xl text-gray-400 group-hover:text-brand-500 transition-colors"></i>
+                            <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand-500 text-white font-bold flex items-center justify-center text-sm shadow-lg border-4 border-gray-50 dark:border-[#0b0f19]">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">Desain & Coding</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 px-2">Tim eksekusi merancang antarmuka UI/UX dan mulai menulis kode arsitektur web Anda.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative z-10 flex flex-col items-center text-center group">
+                        <div class="w-24 h-24 bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl flex items-center justify-center shadow-sm group-hover:shadow-[0_0_20px_rgba(37,99,235,0.2)] group-hover:border-brand-500 transition-all duration-300 mb-6 relative">
+                            <i class="fas fa-rocket text-3xl text-gray-400 group-hover:text-brand-500 transition-colors"></i>
+                            <span class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-brand-500 text-white font-bold flex items-center justify-center text-sm shadow-lg border-4 border-gray-50 dark:border-[#0b0f19]">4</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors">Serah Terima</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 px-2">Pelunasan biaya, pemindahan server, pengujian akhir, dan website resmi mengudara di Internet.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-gray-200 dark:border-white/10 py-10 bg-white dark:bg-darkbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="font-bold text-lg text-gray-900 dark:text-white">Navazan</span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">navazan.official@gmail.com</p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-brand-500 transition-colors text-xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-xl">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-xs text-gray-400">&copy; 2026 Navazan. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/628535736952" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg shadow-green-500/30 hover:bg-[#1ebe57] hover:scale-110 transition-all duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.remove('bg-transparent', 'border-transparent');
+                navbar.classList.add('glass-nav', 'bg-white/70', 'dark:bg-darkbg/80', 'border-gray-200/50', 'dark:border-white/10', 'shadow-sm');
+            } else {
+                navbar.classList.add('bg-transparent', 'border-transparent');
+                navbar.classList.remove('glass-nav', 'bg-white/70', 'dark:bg-darkbg/80', 'border-gray-200/50', 'dark:border-white/10', 'shadow-sm');
+            }
+        });
+
+        // Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileIcon.classList.replace('fa-times', 'fa-bars');
+            } else {
+                mobileIcon.classList.replace('fa-bars', 'fa-times');
+            }
+        });
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            htmlElement.classList.remove('dark');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            htmlElement.classList.toggle('dark');
+            if (htmlElement.classList.contains('dark')) {
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('color-theme', 'dark');
+            } else {
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('color-theme', 'light');
+            }
+        });
+
+        // Tab Switcher Logic for Pricing (UPDATE KHUSUS PROMO)
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const pricingContents = document.querySelectorAll('.pricing-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                
+                // 1. Reset Semua Button ke state default
+                tabBtns.forEach(b => {
+                    if (b.dataset.promo === "true") {
+                        b.className = "tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-blue-600 dark:text-blue-400 hover:text-blue-700 bg-blue-100 dark:bg-blue-500/10";
+                    } else {
+                        b.className = "tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white";
+                    }
+                });
+
+                // 2. Beri styling Active pada button yang di-klik
+                if (btn.dataset.promo === "true") {
+                    btn.className = "tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/30 scale-105 transform";
+                } else {
+                    btn.className = "tab-btn relative px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 bg-white dark:bg-brand-600 text-gray-900 dark:text-white shadow-sm scale-105 transform";
+                }
+
+                // 3. Sembunyikan semua konten
+                pricingContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // 4. Munculkan konten yang dituju
+                const targetId = btn.getAttribute('data-tab');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

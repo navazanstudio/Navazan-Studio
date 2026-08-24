@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navazan Studio - Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="src/circle-logo.png">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        darkbg: {
+                            DEFAULT: '#0b0f19',
+                            card: '#151b2b',
+                            lighter: '#1e2638'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .ambient-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 800px;
+            /* Kurangi intensitas glow utama dari 0.25 jadi 0.15 */
+            background: radial-gradient(ellipse at top, rgba(37, 99, 235, 0.15) 0%, rgba(11, 15, 25, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Penyesuaian glow untuk Light Mode agar sangat halus */
+        html:not(.dark) .ambient-glow {
+            background: radial-gradient(ellipse at top, rgba(37, 99, 235, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+
+        /* Cart Drawer Transitions */
+        #cart-drawer {
+            transition: transform 0.3s ease-in-out;
+        }
+        .drawer-open {
+            transform: translateX(0%);
+        }
+        .drawer-closed {
+            transform: translateX(100%);
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-900 dark:bg-darkbg dark:text-white overflow-x-hidden transition-colors duration-300">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-40 transition-all duration-300 bg-transparent border-b border-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer">
+                    <div class="flex items-center">
+                        <div class="w-16 h-16 flex items-center justify-center text-white font-bold text-lg ">
+                            <img src="src/logo.png" alt="">
+                        </div>
+                        <span class="font-bold text-xl tracking-tight text-gray-900 dark:text-white">Navazan <span class="text-blue-700 dark:text-blue-500">Studio</span></span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1 bg-white/50 dark:bg-darkbg-card/50 rounded-full px-2 py-1 border border-gray-200/50 dark:border-white/5">
+                    <a href="index.html" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Home</a>
+                    <a href="index.html#about" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">About</a>
+                    <a href="#" class="px-4 py-2 rounded-full text-sm font-medium text-gray-900 dark:text-white bg-gray-100 dark:bg-white/10 transition-colors">Market</a>
+                    <a href="price.html" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Pricing</a>
+                    <a href="portofolio.html" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/5 transition-colors">Portfolio</a>
+                </div>
+
+                <!-- Right Actions: Theme Toggle, Cart & Menu -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="w-10 h-10 rounded-full flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 transition-colors focus:outline-none">
+                        <i id="theme-icon" class="fas fa-moon"></i>
+                    </button>
+                    
+                    <!-- Cart Button -->
+                    <button id="cart-btn" class="relative w-10 h-10 rounded-full flex items-center justify-center text-gray-700 dark:text-gray-300 bg-white dark:bg-darkbg-card border border-gray-200 dark:border-white/10 hover:border-brand-500 transition-colors focus:outline-none shadow-sm">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-white dark:border-darkbg hidden">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 dark:text-gray-300 p-2 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-darkbg border-t border-gray-200 dark:border-white/10 px-4 pt-2 pb-6 space-y-1 shadow-lg absolute w-full left-0 transition-all duration-300">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Home</a>
+                <a href="index.html#about" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">About</a>
+                <a href="#" class="block px-3 py-3 rounded-md text-base font-medium text-gray-900 dark:text-white bg-gray-100 dark:bg-white/10">Market</a>
+                <a href="price.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Pricing</a>
+                <a href="portofolio.html" class="block px-3 py-3 rounded-md text-base font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/5">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN MARKET CONTENT -->
+    <main class="relative pt-32 pb-24 lg:pt-40 lg:pb-32 min-h-screen">
+        <!-- Glow Utama -->
+        <div class="ambient-glow"></div>
+        
+        <!-- Tambahan Glow Tersebar (Opacity diturunkan drastis jadi 5% di light dan 10% di dark) -->
+        <div class="absolute top-[15%] left-1/2 -translate-x-1/2 w-[80vw] h-[600px] bg-brand-500/5 dark:bg-brand-600/10 rounded-[100%] blur-[120px] pointer-events-none z-0"></div>
+        <div class="absolute top-[40%] -left-[10%] w-[500px] h-[600px] bg-indigo-500/5 dark:bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none z-0 hidden lg:block"></div>
+        <div class="absolute bottom-[10%] -right-[10%] w-[600px] h-[600px] bg-blue-500/5 dark:bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-0 hidden lg:block"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+                <div class="inline-flex items-center gap-2 mb-4">
+                    <div class="w-8 h-[1px] bg-brand-500"></div>
+                    <span class="text-brand-500 text-sm font-bold tracking-widest uppercase">Marketplace</span>
+                    <div class="w-8 h-[1px] bg-brand-500"></div>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">
+                    Premium <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-indigo-400">Templates</span>
+                </h1>
+                <p class="text-gray-600 dark:text-gray-400 text-lg">
+                    Discover high-quality, ready-to-use website templates designed to accelerate your next big project.
+                </p>
+            </div>
+
+            <!-- Market Layout -->
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- SIDEBAR CATEGORIES (Desktop) -->
+                <div class="hidden lg:block w-64 flex-shrink-0">
+                    <div class="sticky top-28 bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl p-5 shadow-sm">
+                        <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4 px-2">Categories</h3>
+                        <ul class="space-y-1" id="desktop-categories">
+                            <!-- Categories generated by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DROPDOWN CATEGORIES (Mobile) -->
+                <div class="block lg:hidden w-full mb-4">
+                    <div class="relative">
+                        <select id="mobile-categories" class="w-full appearance-none bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-base font-medium rounded-xl px-4 py-3.5 pr-10 focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm">
+                            <option value="all">All Categories</option>
+                            <option value="landing">Landing Page</option>
+                            <option value="dashboard">Dashboard</option>
+                            <option value="learning">Learning Media</option>
+                            <option value="store">Store</option>
+                            <option value="portfolio">Portfolio</option>
+                            <option value="company">Company Profile</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCT GRID -->
+                <div class="flex-1">
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <!-- Products generated by JS -->
+                    </div>
+                    
+                    <!-- Empty State (Hidden by default) -->
+                    <div id="empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+                        <div class="w-20 h-20 bg-gray-100 dark:bg-white/5 rounded-full flex items-center justify-center text-gray-400 text-3xl mb-4">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">No products found</h3>
+                        <p class="text-gray-500 dark:text-gray-400 mt-2">Try selecting a different category.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- SHOPPING CART DRAWER (Side Modal) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-gray-900/50 dark:bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] bg-white dark:bg-[#0b0f19] border-l border-gray-200 dark:border-white/10 z-50 drawer-closed shadow-2xl flex flex-col">
+        
+        <!-- Cart Header -->
+        <div class="flex items-center justify-between p-5 border-b border-gray-200 dark:border-white/10">
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <i class="fas fa-shopping-cart text-brand-500"></i> Your Cart
+            </h2>
+            <button id="close-cart" class="text-gray-500 hover:text-gray-800 dark:hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Cart Items injected by JS -->
+            <div id="empty-cart-msg" class="text-center text-gray-500 dark:text-gray-400 mt-10">
+                <i class="fas fa-shopping-basket text-4xl mb-3 opacity-50"></i>
+                <p>Your cart is empty.</p>
+            </div>
+        </div>
+
+        <!-- Cart Footer / Checkout -->
+        <div class="p-5 border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111623]">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600 dark:text-gray-400 font-medium">Total</span>
+                <span id="cart-total" class="text-2xl font-extrabold text-gray-900 dark:text-white">$0</span>
+            </div>
+            <button id="checkout-btn" class="w-full py-3.5 px-4 rounded-xl text-center text-sm font-semibold bg-[#25D366] text-white hover:bg-[#1ebe57] shadow-lg shadow-green-500/30 transition-all flex items-center justify-center gap-2 opacity-50 cursor-not-allowed" disabled>
+                <i class="fab fa-whatsapp text-lg"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-gray-200 dark:border-white/10 py-10 bg-white dark:bg-darkbg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="font-bold text-lg text-gray-900 dark:text-white">Navazan</span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-6">navazan.official@gmail.com</p>
+            <div class="flex space-x-6">
+                <a href="#" class="text-gray-400 hover:text-brand-500 transition-colors text-xl">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors text-xl">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            <p class="mt-8 text-xs text-gray-400">&copy; 2026 Navazan. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button (Standard) -->
+    <a href="https://wa.me/628535736952" target="_blank" class="fixed bottom-6 right-6 z-30 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg shadow-green-500/30 hover:bg-[#1ebe57] hover:scale-110 transition-all duration-300">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // --- DATA & STATE ---
+        const categories = [
+            { id: 'all', name: 'All Templates', icon: 'fa-th-large' },
+            { id: 'landing', name: 'Landing Page', icon: 'fa-rocket' },
+            { id: 'dashboard', name: 'Dashboard', icon: 'fa-chart-pie' },
+            { id: 'learning', name: 'Learning Media', icon: 'fa-graduation-cap' },
+            { id: 'store', name: 'Store', icon: 'fa-store' },
+            { id: 'portfolio', name: 'Portfolio', icon: 'fa-images' },
+            { id: 'company', name: 'Company Profile', icon: 'fa-building' }
+        ];
+
+        const products = [
+            { id: 1, title: 'Nexus Saas Landing', category: 'landing', price: 29, img: 'https://placehold.co/600x400/2563eb/ffffff?text=Saas+Landing', desc: 'High converting SaaS landing page.' },
+            { id: 2, title: 'EduPro LMS', category: 'learning', price: 59, img: 'https://placehold.co/600x400/10b981/ffffff?text=LMS+System', desc: 'Complete Learning Management System.' },
+            { id: 3, title: 'Corpo Elite', category: 'company', price: 39, img: 'https://placehold.co/600x400/ea580c/ffffff?text=Corporate+Profile', desc: 'Professional corporate identity web.' },
+            { id: 4, title: 'AdminX Dashboard', category: 'dashboard', price: 49, img: 'https://placehold.co/600x400/8b5cf6/ffffff?text=Admin+Dashboard', desc: 'Powerful admin panel template.' },
+            { id: 5, title: 'Minimalist Folio', category: 'portfolio', price: 19, img: 'https://placehold.co/600x400/ec4899/ffffff?text=Portfolio', desc: 'Clean portfolio for creatives.' },
+            { id: 6, title: 'ShopEase E-commerce', category: 'store', price: 69, img: 'https://placehold.co/600x400/eab308/ffffff?text=E-commerce', desc: 'Modern online store template.' },
+            { id: 7, title: 'AppFlow App Showcase', category: 'landing', price: 25, img: 'https://placehold.co/600x400/0ea5e9/ffffff?text=App+Showcase', desc: 'Showcase your mobile app perfectly.' },
+            { id: 8, title: 'Agency Creative', category: 'company', price: 35, img: 'https://placehold.co/600x400/f43f5e/ffffff?text=Creative+Agency', desc: 'Bold design for creative agencies.' },
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // --- DOM ELEMENTS ---
+        const desktopCatContainer = document.getElementById('desktop-categories');
+        const mobileCatSelect = document.getElementById('mobile-categories');
+        const productGrid = document.getElementById('product-grid');
+        const emptyState = document.getElementById('empty-state');
+        
+        const cartBtn = document.getElementById('cart-btn');
+        const cartBadge = document.getElementById('cart-badge');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const emptyCartMsg = document.getElementById('empty-cart-msg');
+        const cartTotalEl = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+
+        // --- INITIALIZATION ---
+        function init() {
+            renderCategories();
+            renderProducts();
+            setupThemeAndNavbar();
+        }
+
+        // --- RENDER CATEGORIES ---
+        function renderCategories() {
+            // Desktop
+            desktopCatContainer.innerHTML = categories.map(cat => `
+                <li>
+                    <button onclick="setFilter('${cat.id}')" class="cat-btn w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${currentFilter === cat.id ? 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5 hover:text-gray-900 dark:hover:text-white'}" data-id="${cat.id}">
+                        <i class="fas ${cat.icon} w-5 text-center"></i> ${cat.name}
+                    </button>
+                </li>
+            `).join('');
+
+            // Mobile (Value handled by select event listener)
+            mobileCatSelect.value = currentFilter;
+        }
+
+        // --- SET FILTER ---
+        function setFilter(catId) {
+            currentFilter = catId;
+            renderCategories(); // Update active state
+            mobileCatSelect.value = catId; // Sync mobile
+            renderProducts();
+        }
+
+        mobileCatSelect.addEventListener('change', (e) => {
+            setFilter(e.target.value);
+        });
+
+        // --- RENDER PRODUCTS ---
+        function renderProducts() {
+            const filtered = currentFilter === 'all' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            productGrid.innerHTML = filtered.map(p => `
+                <div class="bg-white dark:bg-[#111623] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300 group flex flex-col">
+                    <div class="relative h-48 overflow-hidden bg-gray-100 dark:bg-gray-800">
+                        <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute top-3 left-3">
+                            <span class="bg-white/90 dark:bg-black/70 backdrop-blur-sm text-gray-800 dark:text-gray-200 text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-sm border border-gray-200/50 dark:border-white/10">
+                                ${categories.find(c => c.id === p.category).name}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1 group-hover:text-brand-500 transition-colors">${p.title}</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 flex-1 line-clamp-2">${p.desc}</p>
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-xl font-extrabold text-gray-900 dark:text-white">$${p.price}</span>
+                            <button onclick="addToCart(${p.id})" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 transition-colors flex items-center justify-center focus:outline-none">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- CART LOGIC ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const exists = cart.find(item => item.id === productId);
+            
+            if (exists) {
+                // For templates, usually buy 1, but let's allow quantity just in case
+                // Actually, let's just alert if already in cart for digital products
+                alert(`${product.title} is already in your cart!`);
+            } else {
+                cart.push({ ...product, qty: 1 });
+                updateCartUI();
+                openCart();
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Update Badge
+            if (cart.length > 0) {
+                cartBadge.textContent = cart.length;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            // Update Items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                cartItemsContainer.appendChild(emptyCartMsg);
+                emptyCartMsg.style.display = 'block';
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                emptyCartMsg.style.display = 'none';
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 bg-gray-50 dark:bg-white/5 p-3 rounded-xl border border-gray-100 dark:border-white/5">
+                        <img src="${item.img}" alt="${item.title}" class="w-16 h-12 object-cover rounded-md bg-gray-200">
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white line-clamp-1">${item.title}</h4>
+                            <span class="text-brand-500 font-bold text-sm">$${item.price}</span>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 transition-colors p-2">
+                            <i class="fas fa-trash-alt text-sm"></i>
+                        </button>
+                    </div>
+                `).join('');
+                checkoutBtn.disabled = false;
+                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Update Total
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalEl.textContent = `$${total}`;
+        }
+
+        // --- DRAWER TOGGLE ---
+        function openCart() {
+            cartOverlay.classList.remove('hidden');
+            // Small delay to allow display block to apply before opacity transition
+            setTimeout(() => cartOverlay.classList.remove('opacity-0'), 10);
+            
+            cartDrawer.classList.remove('drawer-closed');
+            cartDrawer.classList.add('drawer-open');
+        }
+
+        function closeCart() {
+            cartOverlay.classList.add('opacity-0');
+            cartDrawer.classList.remove('drawer-open');
+            cartDrawer.classList.add('drawer-closed');
+            
+            setTimeout(() => cartOverlay.classList.add('hidden'), 300);
+        }
+
+        cartBtn.addEventListener('click', openCart);
+        closeCartBtn.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // --- CHECKOUT LOGIC ---
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) return;
+
+            let text = "Hello Navazan, I want to purchase the following templates:%0A%0A";
+            cart.forEach((item, index) => {
+                text += `${index + 1}. ${item.title} - $${item.price}%0A`;
+            });
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            text += `%0ATotal: $${total}%0A%0APlease let me know the payment details.`;
+
+            window.open(`https://wa.me/628535736952?text=${text}`, '_blank');
+        });
+
+
+        // --- THEME & NAVBAR LOGIC (Same as index.html) ---
+        function setupThemeAndNavbar() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.remove('bg-transparent', 'border-transparent');
+                    navbar.classList.add('glass-nav', 'bg-white/70', 'dark:bg-darkbg/80', 'border-gray-200/50', 'dark:border-white/10', 'shadow-sm');
+                } else {
+                    navbar.classList.add('bg-transparent', 'border-transparent');
+                    navbar.classList.remove('glass-nav', 'bg-white/70', 'dark:bg-darkbg/80', 'border-gray-200/50', 'dark:border-white/10', 'shadow-sm');
+                }
+            });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileIcon = mobileMenuBtn.querySelector('i');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    mobileIcon.classList.replace('fa-times', 'fa-bars');
+                } else {
+                    mobileIcon.classList.replace('fa-bars', 'fa-times');
+                }
+            });
+
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const htmlElement = document.documentElement;
+
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlElement.classList.add('dark');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                htmlElement.classList.remove('dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+
+            themeToggleBtn.addEventListener('click', function() {
+                htmlElement.classList.toggle('dark');
+                if (htmlElement.classList.contains('dark')) {
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            });
+        }
+
+        // Initialize App
+        init();
+    </script>
+</body>
+</html>
