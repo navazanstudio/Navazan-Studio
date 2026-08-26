@@ -319,22 +319,21 @@
                 
                 <!-- Responsive Looping Video Container -->
                 <div class="flex-1 relative w-full h-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-black shadow-sm group">
-                    <video 
-                        autoplay 
-                        loop 
-                        muted 
-                        playsinline 
-                        class="absolute inset-0 w-full h-full object-cover"
-                    >
-                        <!-- GANTI URL SRC DI BAWAH INI DENGAN LINK VIDEOMU -->
-                        <source src="src/Animasi Logo Navazan.mp4" type="video/mp4">
-                        Browser Anda tidak mendukung tag video ini.
-                    </video>
                     
-                    <!-- Gradient Overlay & Text (Opsional, hapus kalau nggak perlu) -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/80 via-transparent to-transparent pointer-events-none"></div>
+                    <!-- YouTube Iframe Embed (Perfect Object Cover Trick) -->
+                    <iframe 
+                        class="absolute top-1/2 left-1/2 min-w-full min-h-full aspect-video -translate-x-1/2 -translate-y-1/2 scale-[1.5] pointer-events-none"
+                        src="https://www.youtube.com/embed/KApI3mTZZO4?autoplay=1&mute=1&loop=1&playlist=KApI3mTZZO4&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1" 
+                        title="Navazan Studio Intro" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                    
+                    <!-- Gradient Overlay & Text -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19]/90 via-transparent to-transparent pointer-events-none"></div>
                     <div class="absolute bottom-0 left-0 p-5 w-full">
-                        <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <div class="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 pointer-events-none">
                             <p class="text-white text-base font-bold drop-shadow-md">Pengalaman Interaktif</p>
                             <p class="text-sm text-gray-200 mt-1 drop-shadow-md">Lihat secara detail produk terbaru kami</p>
                         </div>
